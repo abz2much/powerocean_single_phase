@@ -2,16 +2,20 @@
 
 import copy
 import json
-from collections.abc import Generator
 from pathlib import Path
+from typing import TYPE_CHECKING
 from unittest.mock import AsyncMock, patch
 
 import pytest
-from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.powerocean_single_phase.const import DOMAIN
+
+if TYPE_CHECKING:
+    from collections.abc import Generator
+
+    from homeassistant.core import HomeAssistant, State
 
 FIXTURES_DIR = Path(__file__).parent.parent / "fixtures"
 RESPONSE = json.loads(

@@ -113,8 +113,8 @@ class PowerOceanEndPoint:
 
     @classmethod
     def from_datapoint(
-        cls, datapoint: "Datapoint", sw_version: str | None = None
-    ) -> "PowerOceanEndPoint":
+        cls, datapoint: Datapoint, sw_version: str | None = None
+    ) -> PowerOceanEndPoint:
         """Return the endpoint of a parsed datapoint, with metadata from its key."""
         key = datapoint.key
         name_key = _name_translation_key(datapoint)
@@ -137,7 +137,7 @@ class PowerOceanEndPoint:
         )
 
 
-def _name_translation_key(datapoint: "Datapoint") -> str | None:
+def _name_translation_key(datapoint: Datapoint) -> str | None:
     """Return the translation key of the datapoint's name, None without a name."""
     key = datapoint.key
     context = name_context(datapoint.unique_id)
@@ -148,7 +148,7 @@ def _name_translation_key(datapoint: "Datapoint") -> str | None:
     return None
 
 
-def _is_diagnostic(datapoint: "Datapoint") -> bool:
+def _is_diagnostic(datapoint: Datapoint) -> bool:
     """Return True if the entity belongs under "Diagnostic" despite its unit."""
     # The per-inverter energy streams of a dual system have no calculated
     # counterpart, so their values stay sensors
@@ -160,7 +160,7 @@ def _is_diagnostic(datapoint: "Datapoint") -> bool:
     )
 
 
-def device_info(device: "Device", sw_version: str | None = None) -> DeviceInfo:
+def device_info(device: Device, sw_version: str | None = None) -> DeviceInfo:
     """
     Return the Home Assistant device info of a device.
 

@@ -2,17 +2,14 @@
 
 import copy
 import json
-from collections.abc import Generator
 from datetime import timedelta
 from pathlib import Path
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 from unittest.mock import AsyncMock, patch
 
 import pytest
-from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_UNAVAILABLE, EntityCategory
-from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import (
@@ -31,6 +28,12 @@ from custom_components.powerocean_single_phase.mqtt import (
     module_versions,
 )
 from custom_components.powerocean_single_phase.tests.utils import get_device
+
+if TYPE_CHECKING:
+    from collections.abc import Generator
+
+    from freezegun.api import FrozenDateTimeFactory
+    from homeassistant.core import HomeAssistant
 
 FIXTURES_DIR = Path(__file__).parent.parent / "fixtures"
 RESPONSE = json.loads((FIXTURES_DIR / "response_modified.json").read_text("utf-8"))
@@ -53,7 +56,7 @@ CREDENTIALS = {
 class FakeMqtt:
     """Stands in for PowerOceanMqtt: no network, records the calls."""
 
-    instances: ClassVar[list["FakeMqtt"]] = []
+    instances: ClassVar[list[FakeMqtt]] = []
 
     # Acknowledge commands like the system (False: no answer)
     acknowledge = True

@@ -28,12 +28,10 @@ from homeassistant.const import (
     CONF_PASSWORD,
     CONF_SCAN_INTERVAL,
 )
-from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
-from homeassistant.helpers.typing import ConfigType
 
 from .const import (
     CONF_MQTT,
@@ -53,6 +51,9 @@ from .services import async_setup_services
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
+    from homeassistant.core import HomeAssistant
+    from homeassistant.helpers.typing import ConfigType
 
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)

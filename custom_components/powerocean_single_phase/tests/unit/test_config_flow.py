@@ -1,11 +1,10 @@
 """test_config_flow."""
 
-from collections.abc import Generator
+from typing import TYPE_CHECKING
 from unittest.mock import AsyncMock, patch
 
 import pytest
 from homeassistant.config_entries import SOURCE_USER, ConfigEntryState
-from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType, InvalidData
 from pytest_homeassistant.common import MockConfigEntry
 
@@ -16,6 +15,11 @@ from custom_components.powerocean_single_phase.api import (
 )
 from custom_components.powerocean_single_phase.config_flow import sanitize_device_name
 from custom_components.powerocean_single_phase.const import DOMAIN
+
+if TYPE_CHECKING:
+    from collections.abc import Generator
+
+    from homeassistant.core import HomeAssistant
 
 AUTHORIZE = (
     "custom_components.powerocean_single_phase.config_flow.HAEcoflowApi.async_authorize"

@@ -18,14 +18,16 @@ Usage:
 
 import os
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.util.json import json_loads
 
 from .api import EcoflowApi, EcoflowConnectionError, validate_response
 from .const import LOGGER
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
 
 MOCK_RESPONSE_ENV = "POWEROCEAN_MOCK_RESPONSE"
 FIXTURES_DIR = Path(__file__).parent / "tests" / "fixtures"

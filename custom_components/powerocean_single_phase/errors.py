@@ -99,6 +99,6 @@ def _decode_sn(value: Any) -> str | None:
         return None
     try:
         decoded = base64.b64decode(value, validate=True).decode("ascii")
-    except (binascii.Error, UnicodeDecodeError, ValueError):
+    except binascii.Error, UnicodeDecodeError, ValueError:
         return value
     return decoded if decoded.isprintable() and decoded.isascii() else value

@@ -1,14 +1,16 @@
 """tests/utils."""
 
 from enum import Enum
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 
 from custom_components.powerocean_single_phase.const import DOMAIN
 from custom_components.powerocean_single_phase.parse import parse
 from custom_components.powerocean_single_phase.types import PowerOceanEndPoint
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
 
 SN = "SN_INVERTERBOX01"
 

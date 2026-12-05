@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+Code only; nothing changes for users.
+
+- The code is linted for Python 3.14, which Home Assistant 2026.11 needs:
+  imports used only in type hints are grouped apart, and `except` clauses
+  use Python 3.14's form without brackets.
+
 ## 1.0.3
 
 ### Changed
