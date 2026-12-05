@@ -20,3 +20,6 @@ config/*
 
 # Measurements from scripts/interval
 measurements/
+
+# Default config folder of pytest-homeassistant's hass fixture
+tests/testing_config/
