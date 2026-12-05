@@ -20,7 +20,7 @@ The cloud values, with the app closed and the display off, changed once, for 2.5
 
 ## What this means
 
-- The values that matter for a dashboard (`EMS_HEARTBEAT` and `EMS_CHANGE_REPORT`) arrive every 20 to 80 seconds on their own. The default scan interval of 10 seconds catches each change. A shorter one brings no fresher data.
+- The values that matter for a dashboard (`EMS_HEARTBEAT` and `EMS_CHANGE_REPORT`) arrive on their own. `EMS_HEARTBEAT` comes every 40 to 80 seconds. `EMS_CHANGE_REPORT` is sent only when one of its values changes: every 20 to 30 seconds while its counters move, as in the measurement above, but on a PowerOcean Single Phase at night on 2026-11-19 it kept the same `updateTime` for 7 minutes, until the state of charge changed. Its `updateTime` can therefore be minutes old while its values are current. The default scan interval of 10 seconds catches each change. A shorter one brings no fresher data.
 - The values from `data` and `ENERGY_STREAM_REPORT` stay old while nothing asks the cloud for them. An open app or a PowerInsight display that is switched on makes the cloud refresh them every 20 to 30 seconds. With the option Live power values (MQTT), the integration asks for them itself and gets the power values about every 5 seconds. See [Extended connection](extended-connection.md).
 - Over 72 hours, @Kantripal saw `mpptPwr` and `pv1Pwr` stuck at 0 W while `mpptPv_pwrTotal` from the heartbeat changed more than 2100 times. On 2026-08-21 at 13:16, the same response held 0 W and 4238 W for the same solar power.
 - Battery pack values (cell voltages, temperatures, state of health) lag by up to 5 minutes. For the battery's state of charge and power, use the system values from `EMS_CHANGE_REPORT` and `EMS_HEARTBEAT`.
