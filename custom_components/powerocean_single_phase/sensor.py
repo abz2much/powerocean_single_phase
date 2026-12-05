@@ -28,7 +28,12 @@ from homeassistant.helpers.update_coordinator import (
 from .const import CONF_MQTT, DOMAIN, PORTAL_URL
 from .coordinator import PowerOceanConfigEntry, PowerOceanCoordinator
 from .schedules import schedule_attributes, schedule_title
-from .types import DISPLAY_PRECISION, SUGGESTED_UNITS, PowerOceanEndPoint
+from .types import (
+    DISPLAY_PRECISION,
+    SUGGESTED_UNITS,
+    PowerOceanEndPoint,
+    device_info_fields,
+)
 
 # Updates are fetched centrally by the coordinator
 PARALLEL_UPDATES = 0
@@ -128,7 +133,7 @@ def _register_devices(
     for endpoint in endpoints:
         if endpoint.device_info and endpoint.serial not in parents:
             device_registry.async_get_or_create(
-                config_entry_id=entry_id, **endpoint.device_info
+                config_entry_id=entry_id, **device_info_fields(endpoint.device_info)
             )
             if endpoint.via_serial:
                 parents[endpoint.serial] = endpoint.via_serial

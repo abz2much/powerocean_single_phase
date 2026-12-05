@@ -31,7 +31,7 @@ def enable_custom_integrations_fixture(enable_custom_integrations):
     return
 
 
-async def test_diagnostics(hass: HomeAssistant) -> None:
+async def _set_up(hass: HomeAssistant) -> MockConfigEntry:
     entry = MockConfigEntry(
         domain=DOMAIN,
         version=2,
@@ -54,7 +54,11 @@ async def test_diagnostics(hass: HomeAssistant) -> None:
     ):
         await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
+    return entry
 
+
+async def test_diagnostics(hass: HomeAssistant) -> None:
+    entry = await _set_up(hass)
     diagnostics = await async_get_config_entry_diagnostics(hass, entry)
     dumped = json.dumps(diagnostics)
 
@@ -75,3 +79,20 @@ async def test_diagnostics(hass: HomeAssistant) -> None:
     assert len(batteries) == 2
     assert all(b["via_device"] == "SN_MAIN" for b in batteries)
     assert diagnostics["coordinator"]["last_update_success"] is True
+
+
+async def test_diagnostics_use_no_deprecated_home_assistant_api(
+    hass: HomeAssistant, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Home Assistant reports deprecated calls via its logger helpers.frame."""
+    entry = await _set_up(hass)
+    caplog.clear()
+
+    await async_get_config_entry_diagnostics(hass, entry)
+
+    reports = [
+        r.getMessage()
+        for r in caplog.records
+        if r.name == "homeassistant.helpers.frame"
+    ]
+    assert reports == []

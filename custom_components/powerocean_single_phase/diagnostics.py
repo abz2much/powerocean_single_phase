@@ -15,6 +15,7 @@ from homeassistant.core import HomeAssistant
 
 from .anonymize import Anonymizer
 from .coordinator import PowerOceanConfigEntry, PowerOceanCoordinator
+from .types import device_info_fields
 
 # The serial number is part of the entry's unique_id and title
 TO_REDACT = {CONF_DEVICE_ID, CONF_EMAIL, CONF_PASSWORD, "title", "unique_id"}
@@ -65,7 +66,7 @@ def _devices(coordinator: PowerOceanCoordinator) -> dict[str, Any]:
     values = coordinator.data or {}
     devices: dict[str, Any] = {}
     for unique_id, endpoint in coordinator.endpoints.items():
-        info = endpoint.device_info or {}
+        info = device_info_fields(endpoint.device_info) if endpoint.device_info else {}
         device = devices.setdefault(
             endpoint.serial,
             {
