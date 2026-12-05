@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **Ready for Home Assistant 2027.12.** Home Assistant 2026.12 made the
+  device info a dataclass and logs a deprecation when an integration uses it
+  like a dict, which stops working in 2027.12. The integration now builds the
+  device info with its fields and reads it through `as_dict()` where that
+  exists, so setup and diagnostics log no deprecation. Devices, their model
+  ID and firmware version stay the same.
+
 ## 1.0.1
 
 ### Fixed
