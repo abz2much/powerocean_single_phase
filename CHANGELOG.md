@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **Home Assistant 2026.11.0 or newer is required.** The integration said
+  2025.8.0, but no version older than 2026.12 was tested. 2026.11.0 is now
+  tested on every change, alongside 2026.12.
+- **Python 3.14.2 or newer**, as Home Assistant 2026.11 itself needs.
+
 ## 1.0.2
 
 ### Fixed
