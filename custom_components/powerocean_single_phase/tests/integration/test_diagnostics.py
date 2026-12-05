@@ -2,16 +2,19 @@
 
 import json
 from pathlib import Path
+from typing import TYPE_CHECKING
 from unittest.mock import patch
 
 import pytest
-from homeassistant.core import HomeAssistant
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.powerocean_single_phase.const import DOMAIN
 from custom_components.powerocean_single_phase.diagnostics import (
     async_get_config_entry_diagnostics,
 )
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
 
 FIXTURES_DIR = Path(__file__).parent.parent / "fixtures"
 RAW_RESPONSE = (FIXTURES_DIR / "response_modified.json").read_text("utf-8")

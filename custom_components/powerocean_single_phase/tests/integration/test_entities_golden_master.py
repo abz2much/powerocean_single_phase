@@ -12,16 +12,18 @@ Delete a golden master file and re-run to regenerate it.
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from unittest.mock import patch
 
 import pytest
-from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.powerocean_single_phase.const import DOMAIN
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
 
 FIXTURES_DIR = Path(__file__).parent.parent / "fixtures"
 SN = "SN_INVERTERBOX01"

@@ -41,7 +41,7 @@ def to_float(value: Any) -> float:
     """Convert a power value to float, treating missing/invalid values as 0."""
     try:
         return float(value)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return 0.0
 
 

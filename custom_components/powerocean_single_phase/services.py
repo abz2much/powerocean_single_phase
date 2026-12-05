@@ -6,7 +6,7 @@ Update and delete target a schedule switch (registered with the switch
 platform). All three need the option "Max schedule power (W)", except delete.
 """
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import voluptuous as vol
 from homeassistant.core import HomeAssistant, ServiceCall, callback
@@ -15,8 +15,10 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import device_registry as dr
 
 from .const import DOMAIN
-from .coordinator import PowerOceanCoordinator
 from .schedules import DAY_BITS, TYPE_BY_KEY, ScheduleInputError, schedule_changes
+
+if TYPE_CHECKING:
+    from .coordinator import PowerOceanCoordinator
 
 SERVICE_ADD_SCHEDULE = "add_schedule"
 SERVICE_UPDATE_SCHEDULE = "update_schedule"

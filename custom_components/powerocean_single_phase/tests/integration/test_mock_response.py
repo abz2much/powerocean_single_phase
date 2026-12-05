@@ -1,13 +1,12 @@
 """test_mock_response: a saved response replaces the EcoFlow cloud (development)."""
 
 import json
-from collections.abc import Generator
 from pathlib import Path
+from typing import TYPE_CHECKING
 from unittest.mock import AsyncMock, patch
 
 import pytest
 from homeassistant.config_entries import SOURCE_USER, ConfigEntryState
-from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry
@@ -18,6 +17,11 @@ from custom_components.powerocean_single_phase.ecoflow import (
     mock_response_path,
 )
 from custom_components.powerocean_single_phase.tests.utils import get_device
+
+if TYPE_CHECKING:
+    from collections.abc import Generator
+
+    from homeassistant.core import HomeAssistant
 
 FIXTURES_DIR = Path(__file__).parent.parent / "fixtures"
 DUAL = "response_modified_po_dual.json"

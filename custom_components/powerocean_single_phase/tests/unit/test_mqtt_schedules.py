@@ -7,8 +7,8 @@ replaced by SN_INVERTERBOX01 (same length).
 """
 
 import json
-from collections.abc import Callable
 from pathlib import Path
+from typing import TYPE_CHECKING
 from unittest.mock import MagicMock
 
 import pytest
@@ -34,6 +34,9 @@ from custom_components.powerocean_single_phase.mqtt import (
     split_message,
     unpack_schedule_time,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 SN = "SN_INVERTERBOX01"
 USER_ID = "1234567890"
