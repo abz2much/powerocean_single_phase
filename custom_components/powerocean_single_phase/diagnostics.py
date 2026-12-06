@@ -7,15 +7,18 @@ by placeholders (see `anonymize.py`), so the device structure stays readable
 and the response can be used as test fixture.
 """
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.const import CONF_DEVICE_ID, CONF_EMAIL, CONF_PASSWORD
-from homeassistant.core import HomeAssistant
 
 from .anonymize import Anonymizer
-from .coordinator import PowerOceanConfigEntry, PowerOceanCoordinator
 from .types import device_info_fields
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
+
+    from .coordinator import PowerOceanConfigEntry, PowerOceanCoordinator
 
 # The serial number is part of the entry's unique_id and title
 TO_REDACT = {CONF_DEVICE_ID, CONF_EMAIL, CONF_PASSWORD, "title", "unique_id"}

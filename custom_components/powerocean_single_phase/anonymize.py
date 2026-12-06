@@ -53,7 +53,7 @@ def _decode_b64_sn(value: str) -> str | None:
     """Return the serial number a Base64 string encodes, None if it is none."""
     try:
         decoded = base64.b64decode(value, validate=True).decode("ascii")
-    except (binascii.Error, UnicodeDecodeError, ValueError):
+    except binascii.Error, UnicodeDecodeError, ValueError:
         return None
     return decoded if SN_PATTERN.fullmatch(decoded) else None
 

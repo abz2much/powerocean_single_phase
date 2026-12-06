@@ -19,7 +19,6 @@ Usage:
 """
 
 import asyncio
-from collections.abc import Callable
 from dataclasses import replace
 from datetime import datetime, timedelta
 from typing import TYPE_CHECKING, Any, NoReturn
@@ -45,7 +44,6 @@ from .const import (
     DOMAIN,
     LOGGER,
 )
-from .ecoflow import HAEcoflowApi
 from .flows import energy_flows
 from .mqtt import (
     ENERGY_STREAM_STRINGS,
@@ -68,6 +66,9 @@ from .schedules import schedule_title, windows_overlap
 from .types import PowerOceanEndPoint
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from .ecoflow import HAEcoflowApi
     from .errors import ActiveError
 
 type PowerOceanConfigEntry = ConfigEntry[PowerOceanCoordinator]

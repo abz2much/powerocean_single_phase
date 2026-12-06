@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+Code only; nothing changes for users.
+
+- The code is linted for Python 3.14, which Home Assistant 2026.11 needs:
+  imports used only in type hints are grouped apart, and `except` clauses
+  use Python 3.14's form without brackets.
+
+## 1.0.3
+
+### Changed
+
+- **Home Assistant 2026.11.0 or newer is required.** The integration said
+  2025.8.0, but no version older than 2026.12 was tested. 2026.11.0 is now
+  tested on every change, alongside 2026.12.
+- **Python 3.14.2 or newer**, as Home Assistant 2026.11 itself needs.
+
+## 1.0.2
+
 ### Fixed
 
 - **Ready for Home Assistant 2027.12.** Home Assistant 2026.12 made the

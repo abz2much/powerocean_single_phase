@@ -6,17 +6,21 @@ inverter, the backup reserve and the surplus solar energy delivery, set as
 the EcoFlow app does.
 """
 
+from typing import TYPE_CHECKING
+
 from homeassistant.components.number import DOMAIN as NUMBER_DOMAIN
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.const import PERCENTAGE, EntityCategory
-from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
-from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import CONF_MQTT, DOMAIN
 from .coordinator import SOC_LIMITS, PowerOceanConfigEntry, PowerOceanCoordinator
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
+    from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 # One command at a time, each waits for its acknowledgement
 PARALLEL_UPDATES = 1

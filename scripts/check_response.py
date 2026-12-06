@@ -239,7 +239,7 @@ def format_value(
             else:
                 result = _truncate(str(value))
 
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             # JSON serialization failed
             result = _truncate(str(value))
 

@@ -3,12 +3,10 @@
 # ruff: noqa: F811 (an imported fixture is used as a test argument)
 
 from dataclasses import replace
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pytest
 import voluptuous as vol
-from freezegun.api import FrozenDateTimeFactory
-from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 
@@ -30,6 +28,10 @@ from custom_components.powerocean_single_phase.tests.integration.test_mqtt_sched
     system_schedules,
 )
 from custom_components.powerocean_single_phase.tests.utils import SN, get_device
+
+if TYPE_CHECKING:
+    from freezegun.api import FrozenDateTimeFactory
+    from homeassistant.core import HomeAssistant
 
 BATTERY_SN = "SN_BATTERIEPACK01"
 

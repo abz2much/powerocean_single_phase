@@ -68,7 +68,7 @@ def text_fields(data: bytes) -> list[bytes]:
     """Return all text fields of a protobuf message, also nested ones."""
     try:
         fields = protobuf_fields(data)
-    except (ValueError, IndexError):
+    except ValueError, IndexError:
         return []
     found: list[bytes] = []
     for _, value in fields:
@@ -85,7 +85,7 @@ def is_protobuf(data: bytes) -> bool:
     """Return whether the message parses as protobuf."""
     try:
         return bool(protobuf_fields(data))
-    except (ValueError, IndexError):
+    except ValueError, IndexError:
         return False
 
 
@@ -112,7 +112,7 @@ def summary(payload: bytes) -> list[str]:
             result.append(
                 "{}/{} {}->{}".format(*(fields.get(n, "-") for n in (8, 9, 2, 3)))
             )
-    except (ValueError, IndexError):
+    except ValueError, IndexError:
         return ["no protobuf"]
     return result
 
@@ -333,7 +333,7 @@ def main() -> None:
             if text:
                 recorder.note(text)
                 print(f"  Note: {text}")
-    except (KeyboardInterrupt, EOFError):
+    except KeyboardInterrupt, EOFError:
         pass
     client.disconnect()
     client.loop_stop()

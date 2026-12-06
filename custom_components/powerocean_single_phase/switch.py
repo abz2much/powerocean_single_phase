@@ -7,7 +7,7 @@ switches of the schedules follow the list the system reports; their name
 says what the schedule does and changes with it, the entity ID does not.
 """
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.switch import DOMAIN as SWITCH_DOMAIN
 from homeassistant.components.switch import SwitchEntity
@@ -16,12 +16,10 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import entity_platform
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
-from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import CONF_MQTT, DOMAIN
 from .coordinator import PowerOceanConfigEntry, PowerOceanCoordinator
-from .mqtt import Schedule
 from .schedules import schedule_attributes, schedule_title
 from .services import (
     SERVICE_DELETE_SCHEDULE,
@@ -29,6 +27,11 @@ from .services import (
     UPDATE_SCHEMA,
     changes_from_service,
 )
+
+if TYPE_CHECKING:
+    from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+
+    from .mqtt import Schedule
 
 # One command at a time, each waits for its acknowledgement
 PARALLEL_UPDATES = 1

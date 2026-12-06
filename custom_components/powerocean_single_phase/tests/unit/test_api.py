@@ -1,12 +1,10 @@
 """test_api: error classification of the EcoFlow API client."""
 
+from typing import TYPE_CHECKING
+
 import aiohttp
 import pytest
-from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from pytest_homeassistant.test_util.aiohttp import (
-    AiohttpClientMocker,
-)
 
 from custom_components.powerocean_single_phase.api import (
     AuthenticationError,
@@ -16,6 +14,12 @@ from custom_components.powerocean_single_phase.api import (
     RegionDetectionError,
     validate_response,
 )
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
+    from pytest_homeassistant.test_util.aiohttp import (
+        AiohttpClientMocker,
+    )
 
 SN = "SN_INVERTERBOX01"
 LOGIN_URL = "https://api.ecoflow.com/auth/login"

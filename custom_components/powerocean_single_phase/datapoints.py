@@ -9,9 +9,11 @@ This module does not depend on Home Assistant.
 """
 
 import re
-from collections.abc import Callable
 from enum import Enum
-from typing import TypedDict
+from typing import TYPE_CHECKING, TypedDict
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 class ReportMode(Enum):

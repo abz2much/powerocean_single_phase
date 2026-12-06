@@ -6,7 +6,7 @@ including data fetching, entity registration, and periodic updates.
 """
 
 from datetime import UTC, datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN
 from homeassistant.components.sensor import (
@@ -20,7 +20,6 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
-from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import (
     CoordinatorEntity,
 )
@@ -34,6 +33,9 @@ from .types import (
     PowerOceanEndPoint,
     device_info_fields,
 )
+
+if TYPE_CHECKING:
+    from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 # Updates are fetched centrally by the coordinator
 PARALLEL_UPDATES = 0
@@ -202,7 +204,7 @@ class PowerOceanSensor(CoordinatorEntity[PowerOceanCoordinator], SensorEntity):
                 return None
             try:
                 return datetime.fromtimestamp(value, UTC)
-            except (ValueError, OverflowError, OSError):
+            except ValueError, OverflowError, OSError:
                 return None
         return value
 

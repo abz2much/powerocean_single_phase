@@ -1,15 +1,12 @@
 """test_mqtt_schedules: the scheduled tasks in the coordinator, with a fake system."""
 
 import asyncio
-from collections.abc import Callable, Generator
 from dataclasses import replace
 from datetime import timedelta
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 from unittest.mock import patch
 
 import pytest
-from freezegun.api import FrozenDateTimeFactory
-from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from pytest_homeassistant.common import (
     MockConfigEntry,
@@ -30,6 +27,12 @@ from custom_components.powerocean_single_phase.tests.integration.test_mqtt impor
     USER_ID,
     FakeMqtt,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Generator
+
+    from freezegun.api import FrozenDateTimeFactory
+    from homeassistant.core import HomeAssistant
 
 MAX_POWER = 6000
 TIMEOUT = "custom_components.powerocean_single_phase.coordinator.COMMAND_TIMEOUT"

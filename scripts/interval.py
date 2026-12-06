@@ -174,7 +174,7 @@ async def measure(args: argparse.Namespace, api: EcoflowApi, out: Path) -> None:
                     file.flush()
                     print(f"{poll_time}  changed: {', '.join(changed) or '-'}")
                 await asyncio.sleep(max(0.0, now + args.every - time.monotonic()))
-        except (KeyboardInterrupt, asyncio.CancelledError):
+        except KeyboardInterrupt, asyncio.CancelledError:
             print("\nStopped.")
 
     summary(logs, durations, failures, time.monotonic() - start, args.every)

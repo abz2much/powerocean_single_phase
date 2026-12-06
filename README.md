@@ -15,7 +15,7 @@ This integration is not made or supported by EcoFlow. It uses the EcoFlow cloud,
 
 ## Install
 
-You need Home Assistant 2025.8.0 or newer, the serial number of your inverter (shown in the EcoFlow app) and your EcoFlow account e-mail and password.
+You need Home Assistant 2026.11.0 or newer, the serial number of your inverter (shown in the EcoFlow app) and your EcoFlow account e-mail and password.
 
 With HACS:
 
